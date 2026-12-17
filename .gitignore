@@ -1,0 +1,9 @@
+# compiled C binaries
+bin/
+# python and editor caches
+__pycache__/
+*.pyc
+.DS_Store
+# temporary report build output
+report/_check/
+report/_pass1.pdf

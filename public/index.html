@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OS Workbench — Producer–Consumer Simulator (BCS303)</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#p3" aria-label="OS Workbench home">
+        <span class="brand-mark">OS</span>
+        <span class="brand-text">
+          <span class="brand-name">Workbench</span>
+          <span class="brand-sub">Producer–Consumer Lab</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Experiments">
+        <div class="nav-group nav-main">
+          <p class="nav-label">Main experiment</p>
+          <button class="nav-item" data-mod="p3"><span class="nav-no">03</span><span class="nav-text"><b>Producer–consumer</b><small>Semaphores · BCS303 activity</small></span></button>
+        </div>
+        <div class="nav-group nav-optional">
+          <p class="nav-label">Optional extensions</p>
+          <button class="nav-item" data-mod="p1"><span class="nav-no">01</span><span class="nav-text"><b>Process calls</b><small>fork · exec · wait</small></span></button>
+          <button class="nav-item" data-mod="p2"><span class="nav-no">02</span><span class="nav-text"><b>CPU scheduling</b><small>FCFS · SJF · RR · Priority</small></span></button>
+          <button class="nav-item" data-mod="p4"><span class="nav-no">04</span><span class="nav-text"><b>IPC with a FIFO</b><small>mkfifo · read · write</small></span></button>
+          <button class="nav-item" data-mod="p5"><span class="nav-no">05</span><span class="nav-text"><b>Banker’s algorithm</b><small>Safe-state check</small></span></button>
+          <button class="nav-item" data-mod="p6"><span class="nav-no">06</span><span class="nav-text"><b>Memory placement</b><small>First · best · worst fit</small></span></button>
+          <button class="nav-item" data-mod="p7"><span class="nav-no">07</span><span class="nav-text"><b>Page replacement</b><small>FIFO · LRU</small></span></button>
+          <button class="nav-item" data-mod="p8"><span class="nav-no">08</span><span class="nav-text"><b>Directory structures</b><small>Single · two-level</small></span></button>
+          <button class="nav-item" data-mod="p9"><span class="nav-no">09</span><span class="nav-text"><b>Linked allocation</b><small>Block chains</small></span></button>
+          <button class="nav-item" data-mod="p10"><span class="nav-no">10</span><span class="nav-text"><b>SCAN disk scheduling</b><small>Elevator algorithm</small></span></button>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="foot-rule"></div>
+        <p>CMR Institute of Technology</p>
+        <span>Dept. of CSE · 2026–27</span>
+      </div>
+    </aside>
+
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" aria-label="Open experiments">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="crumbs">
+          <span>Workbench</span>
+          <span class="crumb-sep">/</span>
+          <span id="crumb-current">03 · Producer–consumer</span>
+        </div>
+        <div class="topbar-right">
+          <span class="engine-state" id="engine-state"><span class="status-dot"></span><span id="engine-label">Checking C engine</span></span>
+          <span class="top-pill">C · POSIX · Linux</span>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- ============================== 01 ============================== -->
+        <section class="module" id="p1" data-title="01 · Process calls">
+          <header class="module-head">
+            <div class="module-flag flag-optional">Optional extension</div>
+            <div class="eyebrow"><span>Optional 01</span><i></i><span>Process management</span></div>
+            <h1>Process creation and system calls</h1>
+            <p class="lede">A parent process creates a child with <code>fork()</code>, the child replaces its program image using <code>exec()</code>, and the parent waits for it to finish. Each stage runs as a real Linux process.</p>
+          </header>
+          <div class="workspace">
+            <aside class="panel controls">
+              <div class="panel-head"><h2>Configure</h2><span class="panel-tag">No inputs</span></div>
+              <div class="control-body">
+                <p class="control-copy">The C program creates a real child process. The child reports its process identifiers through a pipe, then calls <code>execl()</code> to run <code>/bin/echo</code>. The parent collects that output and the exit status.</p>
+                <div class="spec-list">
+                  <div><span>fork()</span><small>Create an identical child process</small></div>
+                  <div><span>exec()</span><small>Replace the child’s program image</small></div>
+                  <div><span>wait()</span><small>Pause the parent until the child exits</small></div>
+                  <div><span>getpid()</span><small>Read process identifiers</small></div>
+                  <div><span>exit()</span><small>End the process and return a status</small></div>
+                </div>
+                <button class="btn btn-primary run-btn" id="run-p1">Run experiment <span class="btn-arrow">→</span></button>
+                <p class="form-error" id="error-p1" role="alert"></p>
+                <p class="form-hint">Process identifiers are assigned by the operating system and change on each run.</p>
+              </div>
+            </aside>
+            <div class="stage-col">
+              <section class="panel stage">
+                <div class="stage-head"><h2>Observation</h2><span class="stage-status" id="status-p1">Ready</span></div>
+                <div class="stage-body" id="stage-p1"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== 02 ============================== -->
+        <section class="module" id="p2" data-title="02 · CPU scheduling">
+          <header class="module-head">
+            <div class="module-flag flag-optional">Optional extension</div>
+            <div class="eyebrow"><span>Optional 02</span><i></i><span>CPU scheduling</span></div>
+            <h1>CPU scheduling algorithms</h1>
+            <p class="lede">Compare First Come First Serve, Shortest Job First, Priority and Round Robin on the same process set. The table reports start, completion, turnaround, waiting and response times for every process.</p>
+          </header>
+          <div class="workspace">
+            <aside class="panel controls">
+              <div class="panel-head"><h2>Configure</h2><span class="panel-tag">4 algorithms</span></div>
+              <div class="control-body">
+                <label class="field">
+                  <span class="field-label">Scheduling algorithm</span>
+                  <select id="p2-algorithm" class="select">
+                    <option value="fcfs">First Come First Serve</option>
+                    <option value="sjf">Shortest Job First</option>
+                    <option value="priority">Priority (lower number first)</option>
+                    <option value="rr">Round Robin</option>
+                  </select>
+                </label>
+                <label class="field" id="p2-quantum-field" hidden>
+                  <span class="field-label">Time quantum</span>
+                  <input class="input" id="p2-quantum" type="number" min="1" max="10" value="2">
+                </label>
+                <div class="field">
+                  <span class="field-label">Processes <small>arrival · burst · priority</small></span>
+                  <div class="proc-table" id="p2-procs"></div>
+                  <button class="btn btn-quiet btn-small" id="p2-add" type="button">+ Add process</button>
+                </div>
+                <button class="btn btn-primary run-btn" id="run-p2">Run experiment <span class="btn-arrow">→</span></button>
+                <p class="form-error" id="error-p2" role="alert"></p>
+                <p class="form-hint">Priority is used only by the Priority algorithm (1 is highest). Round Robin is preemptive; the other three are non-preemptive.</p>
+              </div>
+            </aside>
+            <div class="stage-col">
+              <section class="panel stage">
+                <div class="stage-head"><h2>Observation</h2><span class="stage-status" id="status-p2">Ready</span></div>
+                <div class="stage-body" id="stage-p2"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== 03 ============================== -->
+        <section class="module" id="p3" data-title="03 · Producer–consumer">
+          <header class="module-head">
+            <div class="module-flag flag-main">Main experiment · BCS303 activity</div>
+            <div class="eyebrow"><span>Experiment 03</span><i></i><span>Synchronisation</span></div>
+            <h1>Producer–consumer using semaphores</h1>
+            <p class="lede">Two POSIX threads share a bounded circular buffer. <code>EMPTY</code> counts free slots, <code>FULL</code> counts ready items and <code>MUTEX</code> lets only one thread change the buffer at a time.</p>
+          </header>
+          <div class="scope-banner">
+            <span class="scope-kicker">Main activity</span>
+            <p>The BCS303 term-work activity asks for the <b>producer–consumer problem using semaphores</b>. This experiment is the main deliverable of the project. The other nine experiments are optional extensions and remain available from the menu.</p>
+          </div>
+          <div class="workspace">
+            <aside class="panel controls">
+              <div class="panel-head"><h2>Configure</h2><span class="panel-tag">pthreads + sem_t</span></div>
+              <div class="control-body">
+                <div class="field-grid">
+                  <label class="field"><span class="field-label">Buffer capacity</span><input class="input" id="p3-capacity" type="number" min="1" max="8" value="4"></label>
+                  <label class="field"><span class="field-label">Items to produce</span><input class="input" id="p3-items" type="number" min="1" max="20" value="8"></label>
+                  <label class="field"><span class="field-label">Producer delay (ms)</span><input class="input" id="p3-pdelay" type="number" min="0" max="1000" value="80"></label>
+                  <label class="field"><span class="field-label">Consumer delay (ms)</span><input class="input" id="p3-cdelay" type="number" min="0" max="1000" value="130"></label>
+                </div>
+                <div class="sem-notes">
+                  <div><span class="mono-tag">EMPTY</span><small>Starts at buffer capacity. Producer waits here when the buffer is full.</small></div>
+                  <div><span class="mono-tag">FULL</span><small>Starts at 0. Consumer waits here when the buffer is empty.</small></div>
+                  <div><span class="mono-tag">MUTEX</span><small>Starts at 1. Protects the buffer and its indices.</small></div>
+                </div>
+                <button class="btn btn-primary run-btn" id="run-p3">Run experiment <span class="btn-arrow">→</span></button>
+                <p class="form-error" id="error-p3" role="alert"></p>
+                <p class="form-hint">Thread timing varies between runs. The recorded trace is the actual order produced by the operating system’s scheduler.</p>
+              </div>
+            </aside>
+            <div class="stage-col">
+              <section class="panel stage">
+                <div class="stage-head"><h2>Observation</h2><span class="stage-status" id="status-p3">Ready</span></div>
+                <div class="stage-body" id="stage-p3"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== 04 ============================== -->
+        <section class="module" id="p4" data-title="04 · IPC with a FIFO">
+          <header class="module-head">
+            <div class="module-flag flag-optional">Optional extension</div>
+            <div class="eyebrow"><span>Optional 04</span><i></i><span>Inter-process communication</span></div>
+            <h1>Reader–writer communication with a FIFO</h1>
+            <p class="lede">A writer process and a reader process exchange data through a named pipe created with <code>mkfifo()</code>. The writer opens the pipe for writing, sends each line and closes it; the reader collects the data until end-of-file.</p>
+          </header>
+          <div class="workspace">
+            <aside class="panel controls">
+              <div class="panel-head"><h2>Configure</h2><span class="panel-tag">Named pipe</span></div>
+              <div class="control-body">
+                <label class="field">
+                  <span class="field-label">Messages <small>one per line, up to 8</small></span>
+                  <textarea class="textarea" id="p4-messages" rows="6">Order 1042 confirmed
+Warehouse: block B, shelf 3
+Dispatch at 14:30</textarea>
+                </label>
+                <div class="spec-list compact">
+                  <div><span>mkfifo()</span><small>Create the named pipe in /tmp</small></div>
+                  <div><span>open()</span><small>Connect the writer and the reader</small></div>
+                  <div><span>write() / read()</span><small>Move bytes through the kernel buffer</small></div>
+                  <div><span>close()</span><small>Send end-of-file to the reader</small></div>
+                </div>
+                <button class="btn btn-primary run-btn" id="run-p4">Run experiment <span class="btn-arrow">→</span></button>
+                <p class="form-error" id="error-p4" role="alert"></p>
+                <p class="form-hint">The writer is a child process. The reader is the parent process. The pipe is removed after the transfer.</p>
+              </div>
+            </aside>
+            <div class="stage-col">
+              <section class="panel stage">
+                <div class="stage-head"><h2>Observation</h2><span class="stage-status" id="status-p4">Ready</span></div>
+                <div class="stage-body" id="stage-p4"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== 05 ============================== -->
+        <section class="module" id="p5" data-title="05 · Banker’s algorithm">
+          <header class="module-head">
+            <div class="module-flag flag-optional">Optional extension</div>
+            <div class="eyebrow"><span>Optional 05</span><i></i><span>Deadlock avoidance</span></div>
+            <h1>Banker’s algorithm</h1>
+            <p class="lede">The system checks whether a state is safe by finding an order in which every process can receive its remaining maximum demand from the currently available resources plus the resources held by finished processes.</p>
+          </header>
+          <div class="workspace">
+            <aside class="panel controls controls-wide">
+              <div class="panel-head"><h2>Configure</h2><span class="panel-tag">5 processes · 3 resources</span></div>
+              <div class="control-body">
+                <div class="matrix-block">
+                  <div class="matrix-caption"><span>Allocation</span><small>Currently held by each process</small></div>
+                  <div class="matrix-scroll" id="p5-alloc"></div>
+                </div>
+                <div class="matrix-block">
+                  <div class="matrix-caption"><span>Maximum</span><small>Total demand declared in advance</small></div>
+                  <div class="matrix-scroll" id="p5-max"></div>
+                </div>
+                <div class="matrix-block">
+                  <div class="matrix-caption"><span>Available</span><small>Free units of R1, R2, R3</small></div>
+                  <div class="matrix-scroll" id="p5-avail"></div>
+                </div>
+                <button class="btn btn-primary run-btn" id="run-p5">Run experiment <span class="btn-arrow">→</span></button>
+                <p class="form-error" id="error-p5" role="alert"></p>
+                <p class="form-hint">Need = Maximum − Allocation. At every step, a process can finish only if every entry of its Need is less than or equal to the current Work vector.</p>
+              </div>
+            </aside>
+            <div class="stage-col">
+              <section class="panel stage">
+                <div class="stage-head"><h2>Observation</h2><span class="stage-status" id="status-p5">Ready</span></div>
+                <div class="stage-body" id="stage-p5"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== 06 ============================== -->
+        <section class="module" id="p6" data-title="06 · Memory placement">
+          <header class="module-head">
+            <div class="module-flag flag-optional">Optional extension</div>
+            <div class="eyebrow"><span>Optional 06</span><i></i><span>Contiguous memory allocation</span></div>
+            <h1>First fit, best fit and worst fit</h1>
+            <p class="lede">Each process is placed as a whole into a free memory block. The three strategies differ only in which block they choose when several blocks can hold the process.</p>
+          </header>
+          <div class="workspace">
+            <aside class="panel controls">
+              <div class="panel-head"><h2>Configure</h2><span class="panel-tag">Fixed partitions</span></div>
+              <div class="control-body">
+                <label class="field">
+                  <span class="field-label">Placement strategy</span>
+                  <select id="p6-algorithm" class="select">
+                    <option value="first">First Fit</option>
+                    <option value="best">Best Fit</option>
+                    <option value="worst">Worst Fit</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label">Memory blocks <small>sizes in KB, comma separated</small></span>
+                  <input class="input" id="p6-blocks" type="text" value="100, 500, 200, 300, 600">
+                </label>
+                <label class="field">
+                  <span class="field-label">Processes <small>sizes in KB, comma separated</small></span>
+                  <input class="input" id="p6-processes" type="text" value="212, 417, 112, 426">
+                </label>
+                <div class="rule-note">
+                  <div><b>First Fit</b><span>Take the first block that is large enough.</span></div>
+                  <div><b>Best Fit</b><span>Take the smallest block that is large enough.</span></div>
+                  <div><b>Worst Fit</b><span>Take the largest block that is large enough.</span></div>
+                </div>
+                <button class="btn btn-primary run-btn" id="run-p6">Run experiment <span class="btn-arrow">→</span></button>
+                <p class="form-error" id="error-p6" role="alert"></p>
+                <p class="form-hint">A block can hold more than one process while free space remains inside it. Leftover space inside an allocated block is internal fragmentation.</p>
+              </div>
+            </aside>
+            <div class="stage-col">
+              <section class="panel stage">
+                <div class="stage-head"><h2>Observation</h2><span class="stage-status" id="status-p6">Ready</span></div>
+                <div class="stage-body" id="stage-p6"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== 07 ============================== -->
+        <section class="module" id="p7" data-title="07 · Page replacement">
+          <header class="module-head">
+            <div class="module-flag flag-optional">Optional extension</div>
+            <div class="eyebrow"><span>Optional 07</span><i></i><span>Virtual memory</span></div>
+            <h1>Page replacement: FIFO and LRU</h1>
+            <p class="lede">A short reference string is traced through a fixed set of page frames. Each miss loads a page; when all frames are full, FIFO evicts the oldest arrival and LRU evicts the least recently used page.</p>
+          </header>
+          <div class="workspace">
+            <aside class="panel controls">
+              <div class="panel-head"><h2>Configure</h2><span class="panel-tag">Frames &amp; pages</span></div>
+              <div class="control-body">
+                <label class="field">
+                  <span class="field-label">Replacement policy</span>
+                  <select id="p7-algorithm" class="select">
+                    <option value="fifo">FIFO — First In First Out</option>
+                    <option value="lru">LRU — Least Recently Used</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label">Number of frames</span>
+                  <input class="input" id="p7-frames" type="number" min="1" max="6" value="3">
+                </label>
+                <label class="field">
+                  <span class="field-label">Reference string <small>page numbers, comma separated</small></span>
+                  <textarea class="textarea compact" id="p7-references" rows="2">7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3</textarea>
+                </label>
+                <div class="rule-note">
+                  <div><b>Hit</b><span>The page is already in a frame. No replacement is needed.</span></div>
+                  <div><b>Miss</b><span>The page is loaded. If no frame is free, a victim page is evicted.</span></div>
+                </div>
+                <button class="btn btn-primary run-btn" id="run-p7">Run experiment <span class="btn-arrow">→</span></button>
+                <p class="form-error" id="error-p7" role="alert"></p>
+                <p class="form-hint">Run the same reference string with both policies to compare the fault counts.</p>
+              </div>
+            </aside>
+            <div class="stage-col">
+              <section class="panel stage">
+                <div class="stage-head"><h2>Observation</h2><span class="stage-status" id="status-p7">Ready</span></div>
+                <div class="stage-body" id="stage-p7"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== 08 ============================== -->
+        <section class="module" id="p8" data-title="08 · Directory structures">
+          <header class="module-head">
+            <div class="module-flag flag-optional">Optional extension</div>
+            <div class="eyebrow"><span>Optional 08</span><i></i><span>File system organisation</span></div>
+            <h1>Single-level and two-level directories</h1>
+            <p class="lede">In a single-level directory every file sits in one shared list. In a two-level directory each user or department has its own directory under the root, so names can repeat in different directories.</p>
+          </header>
+          <div class="workspace">
+            <aside class="panel controls">
+              <div class="panel-head"><h2>Configure</h2><span class="panel-tag">Directory lookup</span></div>
+              <div class="control-body">
+                <div class="field">
+                  <span class="field-label">Directory structure</span>
+                  <div class="segmented" id="p8-mode" role="group" aria-label="Directory structure">
+                    <button type="button" data-mode="single">Single-level</button>
+                    <button type="button" data-mode="two" class="active">Two-level</button>
+                  </div>
+                </div>
+                <label class="field" id="p8-files-field" hidden>
+                  <span class="field-label">Files <small>one name per line</small></span>
+                  <textarea class="textarea" id="p8-files" rows="5">notes.txt
+lab1.c
+syllabus.pdf
+attendance.csv</textarea>
+                </label>
+                <label class="field" id="p8-dirs-field">
+                  <span class="field-label">Directories <small>directory: file, file</small></span>
+                  <textarea class="textarea" id="p8-dirs" rows="5">CSE: notes.txt, lab1.c, syllabus.pdf
+ECE: circuits.pdf, notes.txt
+MECH: drawing.pdf</textarea>
+                </label>
+                <label class="field">
+                  <span class="field-label">Search for</span>
+                  <input class="input" id="p8-query" type="text" value="CSE/notes.txt" placeholder="CSE/notes.txt">
+                </label>
+                <button class="btn btn-primary run-btn" id="run-p8">Run experiment <span class="btn-arrow">→</span></button>
+                <p class="form-error" id="error-p8" role="alert"></p>
+                <p class="form-hint">For a two-level directory, write <code>Directory/File</code> to follow the full path, or just a file name to search every directory.</p>
+              </div>
+            </aside>
+            <div class="stage-col">
+              <section class="panel stage">
+                <div class="stage-head"><h2>Observation</h2><span class="stage-status" id="status-p8">Ready</span></div>
+                <div class="stage-body" id="stage-p8"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== 09 ============================== -->
+        <section class="module" id="p9" data-title="09 · Linked allocation">
+          <header class="module-head">
+            <div class="module-flag flag-optional">Optional extension</div>
+            <div class="eyebrow"><span>Optional 09</span><i></i><span>File allocation</span></div>
+            <h1>Linked file allocation</h1>
+            <p class="lede">A file is stored as a chain of disk blocks. The directory entry points to the first block, and each block stores the address of the next one. Blocks in a chain do not need to be next to each other.</p>
+          </header>
+          <div class="workspace">
+            <aside class="panel controls">
+              <div class="panel-head"><h2>Configure</h2><span class="panel-tag">Disk blocks</span></div>
+              <div class="control-body">
+                <label class="field">
+                  <span class="field-label">Total disk blocks</span>
+                  <input class="input" id="p9-blocks" type="number" min="6" max="24" value="12">
+                </label>
+                <div class="field">
+                  <span class="field-label">Files <small>name and number of blocks</small></span>
+                  <div class="file-rows" id="p9-files"></div>
+                  <button class="btn btn-quiet btn-small" id="p9-add" type="button">+ Add file</button>
+                </div>
+                <button class="btn btn-primary run-btn" id="run-p9">Run experiment <span class="btn-arrow">→</span></button>
+                <p class="form-error" id="error-p9" role="alert"></p>
+                <p class="form-hint">Free blocks are assigned from the start of the disk. The last block of each chain stores <code>NULL</code> as its next pointer. If free space is insufficient, the file is not allocated.</p>
+              </div>
+            </aside>
+            <div class="stage-col">
+              <section class="panel stage">
+                <div class="stage-head"><h2>Observation</h2><span class="stage-status" id="status-p9">Ready</span></div>
+                <div class="stage-body" id="stage-p9"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== 10 ============================== -->
+        <section class="module" id="p10" data-title="10 · SCAN disk scheduling">
+          <header class="module-head">
+            <div class="module-flag flag-optional">Optional extension</div>
+            <div class="eyebrow"><span>Optional 10</span><i></i><span>Disk scheduling</span></div>
+            <h1>SCAN disk scheduling</h1>
+            <p class="lede">Also called the elevator algorithm. The disk head moves in one direction serving every request on its path, reaches the end of the disk, then reverses direction and serves the requests behind it.</p>
+          </header>
+          <div class="workspace">
+            <aside class="panel controls">
+              <div class="panel-head"><h2>Configure</h2><span class="panel-tag">Elevator algorithm</span></div>
+              <div class="control-body">
+                <div class="field-grid">
+                  <label class="field"><span class="field-label">Maximum cylinder</span><input class="input" id="p10-max" type="number" min="50" max="999" value="199"></label>
+                  <label class="field"><span class="field-label">Initial head</span><input class="input" id="p10-head" type="number" min="0" max="999" value="53"></label>
+                </div>
+                <label class="field">
+                  <span class="field-label">Initial direction</span>
+                  <select id="p10-direction" class="select">
+                    <option value="up">Up — toward higher cylinders</option>
+                    <option value="down">Down — toward cylinder 0</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label">Request queue <small>cylinders, comma separated</small></span>
+                  <textarea class="textarea compact" id="p10-requests" rows="2">98, 183, 37, 122, 14, 124, 65, 67</textarea>
+                </label>
+                <button class="btn btn-primary run-btn" id="run-p10">Run experiment <span class="btn-arrow">→</span></button>
+                <p class="form-error" id="error-p10" role="alert"></p>
+                <p class="form-hint">Movement to the disk boundary counts toward total head movement. Duplicate requests are served once.</p>
+              </div>
+            </aside>
+            <div class="stage-col">
+              <section class="panel stage">
+                <div class="stage-head"><h2>Observation</h2><span class="stage-status" id="status-p10">Ready</span></div>
+                <div class="stage-body" id="stage-p10"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
